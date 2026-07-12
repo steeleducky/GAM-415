@@ -26,6 +26,21 @@ class TALYXSTEELE_GAM415_API AShooterProjectile : public AActor
 	/** Handles movement for the projectile */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	UProjectileMovementComponent* ProjectileMovement;
+	//creates the ballMesh for the projectile.
+	UPROPERTY(EditAnywhere)
+		UStaticMeshComponent* ballMesh;
+	//Creates a base material for the projectile.
+	UPROPERTY(EditAnywhere)
+		UMaterial* baseMat;
+	//Allows us to get a random color sooner than at Hit.
+	UPROPERTY()
+		FLinearColor randColor;
+	//Creates a material interface.
+	UPROPERTY(EditAnywhere)
+		UMaterialInterface* projMat;
+	//Creates a dynamic material instance
+	UPROPERTY()
+		UMaterialInstanceDynamic* dmiMat;
 
 protected:
 
