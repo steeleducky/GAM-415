@@ -13,6 +13,8 @@
 #include "GameFramework/Controller.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraComponent.h"
 #include "TimerManager.h"
 
 AShooterProjectile::AShooterProjectile()
@@ -115,6 +117,18 @@ void AShooterProjectile::NotifyHit(class UPrimitiveComponent* MyComp, AActor* Ot
 
 	if (Other != nullptr)
 	{
+		if (colorP)
+		{
+			//Creates the particle component.
+			UNiagaraComponent* particleComp = UNiagaraFunctionLibrary::SpawnSystemAttached(colorP, MyComp, NAME_None, FVector(-20.f, 0.f, 0.f), FRotator(0.f), EAttachLocation::KeepRelativeOffset, true);
+			//Sets the color of the particle component to the color created for randColor.
+			particleComp->SetNiagaraVariableLinearColor(FString("RandomColor"), randColor);
+			//Destroys the ballMesh component
+			ballMesh->DestroyComponent();
+			//sets the collision component for the ballMesh to no collision so that the ball does not bounce around creating the particle effect everywhere.
+			CollisionComponent->BodyInstance.SetCollisionProfileName("NoCollision");
+		}
+
 		float frameNum = UKismetMathLibrary::RandomFloatInRange(0.f, 3.f);
 
 		auto Decal = UGameplayStatics::SpawnDecalAtLocation(GetWorld(), baseMat, FVector(UKismetMathLibrary::RandomFloatInRange(20.f, 40.f)), Hit.Location, Hit.Normal.Rotation(), 0.f);
