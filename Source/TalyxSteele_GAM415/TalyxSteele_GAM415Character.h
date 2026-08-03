@@ -84,6 +84,9 @@ protected:
 
 public:
 
+	UPROPERTY()
+		bool isTeleporting;
+
 	/** Returns the first person mesh **/
 	USkeletalMeshComponent* GetFirstPersonMesh() const { return FirstPersonMesh; }
 
